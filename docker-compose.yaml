@@ -1,0 +1,17 @@
+services:
+  express-app:
+    image: codingwithpanda/express-app:latest
+    container_name: express-app
+    ports:
+      - 8080:8080
+    restart: unless-stopped
+
+  watchtower:
+    image: containrrr/watchtower
+    container_name: watchtower
+    environment:
+      - DOCKER_API_VERSION=1.44
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 30
+    restart: unless-stopped
